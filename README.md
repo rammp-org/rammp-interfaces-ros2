@@ -146,6 +146,16 @@ runtime can tell, and these rules can relax.
 
 Every package carries the repo's one version.
 
+- **Unreleased.** Minor: one new type in `rammp_base_interfaces`. Nothing
+  existing changes.
+  - `SeatCommand` (`msg`): ask the MIB to move the seat on one axis to an
+    absolute target, in the unit and sign of the matching `SeatState` field
+    (`AXIS_ELEVATION`: mm, base URDF root-link origin above the ground). The
+    joystick and the Jetson both send it, on `rt/rammp/seat_command`
+    (rammp-rtps `kSeatCommand`). It mirrors `rammp::SeatCommand`, whose wire
+    layout (`uint8 axis`, `float32 target`) is unchanged; only its topic and
+    type move to ROS 2 names.
+
 - **2.2.0**, 2026-11-18. Minor: two new types in `rammp_arm_interfaces`.
   Nothing existing changes.
   - `AddObstacles` (`srv`) and `CollisionBox` (`msg`) (#38, RAMMP-CuRobo#53): a
