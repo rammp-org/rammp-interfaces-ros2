@@ -9,8 +9,11 @@
 # the main and rear legs together. It refuses a height outside its calibrated range, one a
 # level seat cannot reach, and any request while the legs are busy; nothing is queued. The
 # other axes are accepted but not driven yet. MibStatus.seat_state is the answer: the move
-# is done when it shows the target. A refused or lost request leaves the seat where it is,
-# so ask again only on a new decision of your own. Publish best_effort.
+# is done when it shows the target. A refused or lost request leaves the seat where it is.
+# The link is best-effort and the MIB drops what arrives before it has matched a new
+# publisher (a few seconds after it starts), so repeat the request, about 1 Hz, until
+# MibStatus shows the target or the request is plainly refused; a repeat while the legs
+# move is refused and harmless. Publish best_effort.
 #
 # Mirrors rammp::SeatCommand in rammp-org/rammp-rtps (messages/joystick_message.hpp), field
 # for field and in wire order; not the source of truth. Do not reorder, insert or retype
