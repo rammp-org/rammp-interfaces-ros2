@@ -7,6 +7,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/MibStatus.msg"
   "msg/SeatState.msg"
   "msg/DriveCommand.msg"
+  "msg/SeatCommand.msg"
   "msg/TwistSetpoint.msg"
   "msg/PoseSetpoint.msg"
   DEPENDENCIES geometry_msgs)
