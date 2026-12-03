@@ -74,6 +74,20 @@ uint8 control_mode 0
 # under the session default". A non-default spec on a POSITION goal is refused,
 # not ignored.
 ImpedanceGains gains
+# Which arm configuration the move should END in, when several reach the goal
+# pose: rad, 7 values in GoToJointConfig's target_joints order (joint_1..joint_7).
+# Empty (the default) means no preference and today's behaviour. A 7-DOF arm
+# reaches most poses on more than one elbow branch, and with no preference the
+# planner may pick any of them; this steers it towards the one given.
+#
+# A NUDGE, NOT A GUARANTEE. The planner prefers solutions near these joints; it
+# does not require them. The move still ends at the goal's pose, which wins
+# where the two disagree, and the end configuration is not checked against this
+# afterwards. To end at a configuration exactly, use GoToJointConfig.
+#
+# Any length but 0 or 7, or a value that is not finite, is REJECTED at
+# submission, as an unknown orientation_hold is.
+float64[] preferred_joints
 ---
 # Result
 int32   error_code   # SUCCESSFUL=0, INVALID_GOAL=-1, PATH_TOLERANCE_VIOLATED=-4,
