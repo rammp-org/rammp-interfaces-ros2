@@ -153,7 +153,11 @@ Every package carries the repo's one version.
     with `HOLD_LEVEL` the arm keeps the tool's starting tilt while it moves to
     the preset's shape, and the wrist rolls, so the final joints are not the
     preset's. There is no `HOLD_FIXED`; other values are refused. Served by
-    kinova-gen3-ros2, planned by RAMMP-CuRobo's `PlanToJoints.hold`.
+    kinova-gen3-ros2, planned by RAMMP-CuRobo's `PlanToJoints.hold`. Deploy order:
+    an older arm node or planner ignores the appended field, so a `HOLD_LEVEL`
+    goal sent to one would move UNHELD. Update the servers (the kinova-gen3-ros2
+    and RAMMP-CuRobo releases that add `GoToPreset.orientation_hold` /
+    `PlanToJoints.hold`) before any caller sends `HOLD_LEVEL`.
   - `SeatCommand` (`msg`): ask the MIB to move the seat on one axis to an
     absolute target, in the unit and sign of the matching `SeatState` field
     (`AXIS_ELEVATION`: mm, base URDF root-link origin above the ground). The
