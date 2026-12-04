@@ -9,8 +9,6 @@ uint8[16] token                    # arbitration capability from /acquire_contro
 # is not permitted because it would stop the trajectory clock and the goal
 # would never complete.
 float64 speed_scale 1.0
-# No orientation_hold here on purpose: planning is in joint space,
-# where holding a tool orientation has no meaning.
 # How the planned trajectory is EXECUTED. Planning is unchanged -- cuRobo plans
 # collision-free exactly as before; IMPEDANCE executes the plan compliantly.
 uint8 CONTROL_MODE_POSITION=0
@@ -20,6 +18,13 @@ uint8 control_mode 0
 # under the session default". A non-default spec on a POSITION goal is refused,
 # not ignored.
 ImpedanceGains gains
+# HOLD_LEVEL keeps the tool's tilt as it is at the start (it preserves tilt, it
+# does not create level). The arm ends in the preset's shape (joints 1-4) with
+# the wrist rolled to keep that tilt, so the final joints are NOT the preset's.
+# HOLD_FIXED is not offered. Any value other than the two below is refused.
+uint8 HOLD_NONE=0     # joints go to the preset as stored
+uint8 HOLD_LEVEL=1    # keep the start's tilt; wrist rolls, final joints differ
+uint8 orientation_hold 0
 ---
 # Result
 int32   error_code   # SUCCESSFUL=0, INVALID_GOAL=-1, PATH_TOLERANCE_VIOLATED=-4,
