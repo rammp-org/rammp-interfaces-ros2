@@ -9,8 +9,8 @@ uint8[16] token                    # arbitration capability from /acquire_contro
 # is not permitted because it would stop the trajectory clock and the goal
 # would never complete.
 float64 speed_scale 1.0
-# How the planned trajectory is EXECUTED. Planning is unchanged -- cuRobo plans
-# collision-free exactly as before; IMPEDANCE executes the plan compliantly.
+# How the planned trajectory is EXECUTED. control_mode does not change planning
+# (orientation_hold below does); IMPEDANCE executes the plan compliantly.
 uint8 CONTROL_MODE_POSITION=0
 uint8 CONTROL_MODE_IMPEDANCE=1
 uint8 control_mode 0
@@ -19,8 +19,9 @@ uint8 control_mode 0
 # not ignored.
 ImpedanceGains gains
 # HOLD_LEVEL keeps the tool's tilt as it is at the start (it preserves tilt, it
-# does not create level). The arm ends in the preset's shape (joints 1-4) with
-# the wrist rolled to keep that tilt, so the final joints are NOT the preset's.
+# does not create level). The arm ends near the preset's shape (joints 1-4
+# within the planner's max_preset_shape_deg, 20 deg for the Gen3) with the
+# wrist rolled to keep that tilt, so the final joints are NOT the preset's.
 # It can be refused at planning (PLANNING_FAILED) when the preset's arm shape is not
 # reachable at the start's tilt (e.g. cup-style grasps).
 # HOLD_FIXED is not offered. Any value other than the two below is refused.
