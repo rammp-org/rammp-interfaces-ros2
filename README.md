@@ -148,7 +148,7 @@ Every package carries the repo's one version.
 
 - **Unreleased.** Minor: one new type in `rammp_base_interfaces`, and one
   field appended to an action goal whose empty value means today's behaviour.
-  Nothing existing changes.
+  No existing field changes.
   - `SeatCommand` (`msg`): ask the MIB to move the seat on one axis to an
     absolute target, in the unit and sign of the matching `SeatState` field
     (`AXIS_ELEVATION`: mm, base URDF root-link origin above the ground). The

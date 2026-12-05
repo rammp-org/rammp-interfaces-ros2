@@ -82,8 +82,11 @@ ImpedanceGains gains
 #
 # A NUDGE, NOT A GUARANTEE. The planner prefers solutions near these joints; it
 # does not require them. The move still ends at the goal's pose, which wins
-# where the two disagree, and the end configuration is not checked against this
-# afterwards. To end at a configuration exactly, use GoToJointConfig.
+# where the two disagree. Before use, a joint whose limits span a full turn is
+# taken at the winding nearest the start, and every joint is clamped into the
+# planning limits. Nothing refuses a move that ends far from this: the planner
+# measures the gap but does not enforce it, and the arm does not check it. To
+# end at a configuration exactly, use GoToJointConfig.
 #
 # Any length but 0 or 7, or a value that is not finite, is REJECTED at
 # submission, as an unknown orientation_hold is.
