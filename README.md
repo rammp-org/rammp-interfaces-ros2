@@ -146,6 +146,37 @@ runtime can tell, and these rules can relax.
 
 Every package carries the repo's one version.
 
+- **2.3.0**, 2026-12-05. Minor: one new type in `rammp_base_interfaces`, and
+  two fields appended to action goals (`GoToEEPose`, `GoToPreset`), each with
+  an empty or default value meaning today's behaviour. No existing field
+  changes.
+  - `GoToPreset.orientation_hold` (`uint8`, `HOLD_NONE=0` / `HOLD_LEVEL=1`):
+    with `HOLD_LEVEL` the arm keeps the tool's starting tilt while it moves to
+    near the preset's shape (joints 1-4 within the planner's
+    `max_preset_shape_deg`, 20 deg for the Gen3), and the wrist rolls, so the
+    final joints are not the preset's. There is no `HOLD_FIXED`; other values are refused. Served by
+    kinova-gen3-ros2, planned by RAMMP-CuRobo's `PlanToJoints.hold`. Deploy order:
+    an older arm node or planner ignores the appended field, so a `HOLD_LEVEL`
+    goal sent to one would move UNHELD. Update the servers (the kinova-gen3-ros2
+    and RAMMP-CuRobo releases that add `GoToPreset.orientation_hold` /
+    `PlanToJoints.hold`) before any caller sends `HOLD_LEVEL`.
+  - `SeatCommand` (`msg`): ask the MIB to move the seat on one axis to an
+    absolute target, in the unit and sign of the matching `SeatState` field
+    (`AXIS_ELEVATION`: mm, base URDF root-link origin above the ground). The
+    joystick and the Jetson both send it, on `rt/rammp/seat_command`
+    (rammp-rtps `kSeatCommand`). It mirrors `rammp::SeatCommand`, whose wire
+    layout (`uint8 axis`, `float32 target`) is unchanged; only its topic and
+    type move to ROS 2 names.
+  - `rammp_arm_interfaces/GoToEEPose`'s goal appends `float64[]
+    preferred_joints`: the arm configuration (rad, `target_joints` order) the
+    move should end near when more than one reaches the goal pose. A nudge to
+    the planner, not a guarantee. Empty means no preference, and it is what an
+    older client's goal reads as: an unbounded array has no declared default,
+    but a payload that ends before it leaves it empty, which is the
+    no-preference value, so the append is minor. Forwarded by the driver to
+    RAMMP-CuRobo's `PlanToPose.preferred_joints`. `GoToEEPoses` does not get
+    it: `EEPoseTarget` is an array element, where any added field is MAJOR.
+
 - **2.2.0**, 2026-11-18. Minor: two new types in `rammp_arm_interfaces`.
   Nothing existing changes.
   - `AddObstacles` (`srv`) and `CollisionBox` (`msg`) (#38, RAMMP-CuRobo#53): a
@@ -334,7 +365,7 @@ Pin an exact tag, not a branch:
 rammp-interfaces-ros2:
   type: git
   url: https://github.com/rammp-org/rammp-interfaces-ros2.git
-  version: v2.2.0
+  version: v2.3.0
 ```
 
 A colcon workspace holds exactly one version of a package, so "can these modules
