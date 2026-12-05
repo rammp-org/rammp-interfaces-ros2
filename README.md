@@ -146,7 +146,7 @@ runtime can tell, and these rules can relax.
 
 Every package carries the repo's one version.
 
-- **Unreleased.** Minor: one new type in `rammp_base_interfaces`, and one
+- **Unreleased.** Minor: one new type in `rammp_base_interfaces`, and two
   fields appended to action goals (`GoToEEPose`, `GoToPreset`), each with an
   empty or default value meaning today's behaviour. No existing field changes.
   - `GoToPreset.orientation_hold` (`uint8`, `HOLD_NONE=0` / `HOLD_LEVEL=1`):
