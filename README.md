@@ -146,9 +146,10 @@ runtime can tell, and these rules can relax.
 
 Every package carries the repo's one version.
 
-- **Unreleased.** Minor: one new type in `rammp_base_interfaces`, and two
-  fields appended to action goals (`GoToEEPose`, `GoToPreset`), each with an
-  empty or default value meaning today's behaviour. No existing field changes.
+- **2.3.0**, 2026-12-05. Minor: one new type in `rammp_base_interfaces`, and
+  two fields appended to action goals (`GoToEEPose`, `GoToPreset`), each with
+  an empty or default value meaning today's behaviour. No existing field
+  changes.
   - `GoToPreset.orientation_hold` (`uint8`, `HOLD_NONE=0` / `HOLD_LEVEL=1`):
     with `HOLD_LEVEL` the arm keeps the tool's starting tilt while it moves to
     near the preset's shape (joints 1-4 within the planner's
@@ -364,7 +365,7 @@ Pin an exact tag, not a branch:
 rammp-interfaces-ros2:
   type: git
   url: https://github.com/rammp-org/rammp-interfaces-ros2.git
-  version: v2.2.0
+  version: v2.3.0
 ```
 
 A colcon workspace holds exactly one version of a package, so "can these modules
