@@ -146,8 +146,9 @@ runtime can tell, and these rules can relax.
 
 Every package carries the repo's one version.
 
-- **Unreleased.** Minor: one new type in `rammp_base_interfaces`. Nothing
-  existing changes.
+- **Unreleased.** Minor: one new type in `rammp_base_interfaces`, and one
+  field appended to an action goal whose empty value means today's behaviour.
+  No existing field changes.
   - `SeatCommand` (`msg`): ask the MIB to move the seat on one axis to an
     absolute target, in the unit and sign of the matching `SeatState` field
     (`AXIS_ELEVATION`: mm, base URDF root-link origin above the ground). The
@@ -155,6 +156,15 @@ Every package carries the repo's one version.
     (rammp-rtps `kSeatCommand`). It mirrors `rammp::SeatCommand`, whose wire
     layout (`uint8 axis`, `float32 target`) is unchanged; only its topic and
     type move to ROS 2 names.
+  - `rammp_arm_interfaces/GoToEEPose`'s goal appends `float64[]
+    preferred_joints`: the arm configuration (rad, `target_joints` order) the
+    move should end near when more than one reaches the goal pose. A nudge to
+    the planner, not a guarantee. Empty means no preference, and it is what an
+    older client's goal reads as: an unbounded array has no declared default,
+    but a payload that ends before it leaves it empty, which is the
+    no-preference value, so the append is minor. Forwarded by the driver to
+    RAMMP-CuRobo's `PlanToPose.preferred_joints`. `GoToEEPoses` does not get
+    it: `EEPoseTarget` is an array element, where any added field is MAJOR.
 
 - **2.2.0**, 2026-11-18. Minor: two new types in `rammp_arm_interfaces`.
   Nothing existing changes.
