@@ -24,6 +24,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "srv/RegisterSystemEngine.srv"
   "srv/RequestIntent.srv"
   "srv/SelectObject.srv"
+  "srv/UnregisterEngine.srv"
   "srv/UpdateObjectState.srv"
   "srv/WriteWorldState.srv"
   "action/ExecuteAction.action"

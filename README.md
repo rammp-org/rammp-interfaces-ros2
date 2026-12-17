@@ -146,6 +146,18 @@ runtime can tell, and these rules can relax.
 
 Every package carries the repo's one version.
 
+- **Unreleased.** Minor: one new type in `rammp_orchestrator_interfaces`.
+  Nothing existing changes.
+  - `UnregisterEngine` (`srv`) (rammp-orchestrator#26): `string engine_id` ->
+    `bool accepted`, `string message`. A capability engine or system engine
+    calls it as it shuts down cleanly, so the Orchestrator stops offering it
+    at once instead of after `engine_lost_timeout_s`. An engine that is
+    running the current action is cancelled first and removed once nothing
+    executes on it; an unknown `engine_id` is refused. Served by
+    rammp-orchestrator as `/rammp_orchestrator/unregister_engine`. Optional
+    for engines: one that never calls it is still removed by the
+    Orchestrator's graph-liveness timeout.
+
 - **2.3.0**, 2026-12-05. Minor: one new type in `rammp_base_interfaces`, and
   two fields appended to action goals (`GoToEEPose`, `GoToPreset`), each with
   an empty or default value meaning today's behaviour. No existing field

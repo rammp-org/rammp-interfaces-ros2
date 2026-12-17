@@ -1,0 +1,12 @@
+# Called by a capability engine or a system engine as it shuts down cleanly,
+# so the Orchestrator stops offering it right away instead of waiting for its
+# services to stay off the ROS graph for engine_lost_timeout_s. One service
+# for both kinds: engine_id is looked up in both registries. If the engine is
+# running the current action, the Orchestrator cancels it, and removes the
+# engine once nothing executes on it. An engine that registers again before
+# then stays registered.
+
+string engine_id
+---
+bool accepted
+string message
